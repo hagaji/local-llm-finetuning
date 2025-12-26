@@ -1,0 +1,42 @@
+# LoRA設定ファイル
+
+# ベースモデル
+model_name: "google/gemma-2-2b"
+
+# LoRAパラメータ
+lora:
+  r: 8                    # LoRAのランク（低いほどパラメータ少、高いほど表現力高）
+  alpha: 16               # スケーリングパラメータ（通常はrの2倍）
+  dropout: 0.05           # ドロップアウト率
+  target_modules:         # LoRAを適用するモジュール
+    - "q_proj"
+    - "v_proj"
+    - "k_proj"
+    - "o_proj"
+
+# 学習設定
+training:
+  num_epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  warmup_steps: 50
+  max_length: 512
+  lr_scheduler: "cosine"
+  optimizer: "adamw_torch"
+
+# データ設定
+data:
+  train_path: "data/processed/train.jsonl"
+  validation_path: "data/processed/validation.jsonl"
+  split_ratio: 0.9
+
+# 出力設定
+output:
+  output_dir: "models/checkpoints"
+  save_steps: 100
+  save_total_limit: 3
+  logging_steps: 10
+
+# デバイス設定
+device: "auto"  # auto, cuda, mps, cpu
